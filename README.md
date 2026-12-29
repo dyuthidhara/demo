@@ -1,66 +1,44 @@
-#  Psychological and Physiological Data Analysis
+#  Psychological and Physiological Pipelines
 Projects
+Behavioural Science & Psychophysiology Pipelines
 
-1. Multimodal Psychophysics and Consumer Threshold Simulation
+Reproducible Python workflows for EEG/ERP signal processing, psychophysical threshold modelling, and experimental behavioural simulation.
 
-Notebook: Multimodal_psychophysics_consumer_threshold.ipynb
-
-This project explores the simulation and visualisation of physiological signals in a psychophysical context.
-
-Methods and tools
-
-Python, NumPy, and Matplotlib
-
-Simulated physiological signals, including ECG, heart rate, and electrodermal activity
-
-Visualisation of signal patterns
-
-Sigmoidal threshold modelling
-
-Important limitation: The signals are simulated. They are intended to demonstrate analytical methods and computational concepts, not to represent experimentally collected physiological measurements or validated psychological findings.
-
-2. Reproducible Simulation
-
-Notebook: Reproducible_simulation.ipynb
-
-This notebook explores a reproducible workflow for simulated data analysis.
-
-Methods and tools
-
-Python and NumPy
-
-Descriptive statistics
-
-Spearman correlation analysis
-
-Data visualisation using Matplotlib
-
-## Overview
-A small Python project demonstrating reproducible simulation, descriptive analysis, correlation analysis, and visualisation of illustrative physiological and subjective-state signals.
-
-## Research question
-How can a reproducible computational workflow generate, visualise, and explore simulated physiological and subjective-state variables? At what threshold does a consumer switch over to an alternative brand owing to frustration with products that have run out of their use-cycle?
-
-## Data
-All observations are simulated. They are not real participant measurements.
-
-## Methods
-- Reproducible random-number generation
-- Data organisation using pandas
-- Descriptive statistics
-- Spearman correlation analysis
-- Visualisation using Matplotlib
+Repository Overview
 
 
-## Outputs
-- `outputs/simulated_data.csv`
-- `outputs/simulated_signals.png`
+Notebook	Domain	Key Methods & Techniques	Core Libraries
+eeg.ipynb
+	Cognitive Neuroscience / ERPs	Bandpass filtering (1–40 Hz), average re-referencing, -200 to +500 ms epoching, baseline correction, FRN window extraction (240–320 ms), paired t-test	mne, numpy, scipy, matplotlib
+Multimodal_psychophysics_consumer_threshold.ipynb
+	Psychophysics & Choice Modelling	Continuous signal synchronization (ECG, EDA/GSR, HR), non-linear sigmoidal curve-fitting, inflexion threshold estimation	numpy, matplotlib
+Reproducible_simulation.ipynb
+	Experimental Simulation	Parameter distribution modelling, reproducible synthetic trial generation, threshold diagnostics	numpy, matplotlib
 
-## Limitations
-The simulated variables are defined by illustrative mathematical functions. Correlations may reflect common time trends. Results do not establish empirical or causal relationships in human physiology.
+Repository OverviewExport to Sheets
 
-## Future development
-Potential extensions include analysis of appropriately sourced real physiological data and a separately labelled computational demonstration of approach–avoidance decisions.
+1. Event-Related Potential (ERP) Gain/Loss Feedback Pipeline
 
-## Author
-Dyuthidhara Gurunath
+File: eeg.ipynb
+• Objective: Demonstrates an end-to-end, reproducible EEG preprocessing and statistical analysis pipeline for evaluating neural responses to reward (Gain) versus error/loss (Loss) feedback in outcome-evaluation and action-control paradigms.
+• Analytical Workflow:
+	1. Signal Simulation & Montage Setup: Generates 60s of 4-channel continuous EEG (Fz, Cz, Pz, Oz at 250 Hz) mapped to a standard 10-20 electrode montage (colin27_1020).
+	2. Filtering & Re-referencing: Applies a zero-phase FIR bandpass filter (1.0–40.0 Hz) and common average re-referencing.
+	3. Epoching & Baseline Correction: Segments continuous data into -200 ms to +500 ms epochs time-locked to Gain (code = 1) and Loss (code = 2) feedback events with pre-stimulus baseline correction (-200 to 0 ms).
+	4. FRN Extraction & Statistical Inference: Isolates the 240–320 ms Feedback-Related Negativity (FRN) window at Fz, computes single-trial mean amplitudes, and runs a paired-samples t-test (scipy.stats.ttest_rel) alongside condition and difference-wave (Gain − Loss) visualization.
+
+2. Multimodal Psychophysical Threshold Modelling
+
+File: Multimodal_psychophysics_consumer_threshold.ipynb
+• Objective: Models discrete behavioural decision thresholds by synchronizing continuous peripheral physiological metrics with self-reported cognitive states.
+• Analytical Workflow:
+	1. Time-Series Alignment: Aligns continuous peripheral signals (ECG, EDA/GSR, HR) with discrete evaluation windows.
+	2. Non-Linear Threshold Estimation: Fits non-linear sigmoidal functions to mathematically identify behavioural inflexion boundaries and cognitive fatigue thresholds.
+
+3. Reproducible Behavioural Simulation
+
+File: Reproducible_simulation.ipynb
+• Objective: Provides a modular simulation script for testing parameter distributions and response thresholds under controlled experimental assumptions.
+
+
+
