@@ -5,6 +5,7 @@
 
 File: eeg.ipynb
 • **Objective**: Demonstrates an end-to-end, reproducible EEG preprocessing and statistical analysis pipeline for evaluating neural responses to reward (Gain) versus error/loss (Loss) feedback in outcome-evaluation and action-control paradigms.
+
 • **Analytical Workflow**:
 	1. Signal Simulation & Montage Setup: Generates 60s of 4-channel continuous EEG (Fz, Cz, Pz, Oz at 250 Hz) mapped to a standard 10-20 electrode montage (colin27_1020).
 	2. Filtering & Re-referencing: Applies a zero-phase FIR bandpass filter (1.0–40.0 Hz) and common average re-referencing.
