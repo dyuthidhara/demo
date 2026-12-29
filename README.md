@@ -1,22 +1,6 @@
 #  Psychological and Physiological Pipelines
-Projects
-Behavioural Science & Psychophysiology Pipelines
 
-Reproducible Python workflows for EEG/ERP signal processing, psychophysical threshold modelling, and experimental behavioural simulation.
-
-Repository Overview
-
-
-Notebook	Domain	Key Methods & Techniques	Core Libraries
-eeg.ipynb
-	Cognitive Neuroscience / ERPs	Bandpass filtering (1–40 Hz), average re-referencing, -200 to +500 ms epoching, baseline correction, FRN window extraction (240–320 ms), paired t-test	mne, numpy, scipy, matplotlib
-Multimodal_psychophysics_consumer_threshold.ipynb
-	Psychophysics & Choice Modelling	Continuous signal synchronization (ECG, EDA/GSR, HR), non-linear sigmoidal curve-fitting, inflexion threshold estimation	numpy, matplotlib
-Reproducible_simulation.ipynb
-	Experimental Simulation	Parameter distribution modelling, reproducible synthetic trial generation, threshold diagnostics	numpy, matplotlib
-
-Repository OverviewExport to Sheets
-
+ 
 1. Event-Related Potential (ERP) Gain/Loss Feedback Pipeline
 
 File: eeg.ipynb
@@ -39,6 +23,5 @@ File: Multimodal_psychophysics_consumer_threshold.ipynb
 
 File: Reproducible_simulation.ipynb
 • Objective: Provides a modular simulation script for testing parameter distributions and response thresholds under controlled experimental assumptions.
-
 
 
